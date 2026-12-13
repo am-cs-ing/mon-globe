@@ -1,0 +1,45 @@
+:root { --panel: rgba(10,16,26,.82); --field: #050a12; --line: rgba(190,212,240,.18); --text: #eef3fa; --muted: #9fb0c6; --city: #ffc46b; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { overflow: hidden; background: #000; color: var(--text); font-family: Manrope, system-ui, sans-serif; }
+#globe { position: fixed; inset: 0; touch-action: none; }
+header, #panel, nav { position: fixed; z-index: 2; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; backdrop-filter: blur(14px); }
+header { top: 20px; left: 20px; width: min(360px, calc(100% - 40px)); padding: 18px; }
+h1 { font-size: 20px; margin-bottom: 12px; }
+form { display: flex; gap: 8px; }
+input, select { min-width: 0; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--field); color: var(--text); font: inherit; }
+input { flex: 1; }
+select { width: 100%; margin-bottom: 8px; }
+button { font: inherit; font-size: 13px; font-weight: 600; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 9px 13px; cursor: pointer; }
+button:hover { border-color: var(--city); }
+:focus-visible { outline: 2px solid var(--city); outline-offset: 2px; }
+button[aria-pressed="true"] { color: var(--city); border-color: var(--city); }
+#status, #cityStatus { margin-top: 10px; font-size: 12px; color: var(--muted); }
+#panel { top: 20px; right: 20px; width: 370px; max-height: calc(100vh - 150px); overflow-y: auto; padding: 20px; }
+#panel[hidden], #city[hidden], #flag[hidden], #cityPhoto[hidden] { display: none; }
+#close { float: right; position: sticky; top: 0; z-index: 1; background: var(--field); }
+#flag { width: 96px; border-radius: 4px; display: block; margin-bottom: 14px; }
+h2 { font-size: 24px; margin-bottom: 14px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; font-size: 14px; }
+dt { color: var(--muted); }
+dd { text-align: right; font-weight: 600; }
+#explore { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+#explore label { display: block; margin-bottom: 8px; font-weight: 600; }
+#city { margin-top: 14px; }
+#cityPhoto { display: block; width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; }
+h3 { font-size: 22px; margin-bottom: 10px; }
+#tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+#content h4 { margin: 14px 0 6px; color: var(--city); font-size: 14px; }
+#content p { margin-bottom: 10px; font-size: 13px; line-height: 1.6; }
+#sources { font-size: 11px; color: var(--muted); }
+#sources a { color: var(--city); }
+nav { bottom: 44px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; white-space: nowrap; }
+#coords { position: fixed; z-index: 2; right: 20px; bottom: 110px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cesium-viewer-bottom { font-size: 10px; }
+@media (max-width: 800px) {
+  header { top: 10px; left: 10px; width: calc(100% - 20px); padding: 12px; }
+  h1 { font-size: 16px; margin-bottom: 8px; }
+  #panel { top: auto; bottom: 108px; left: 10px; right: 10px; width: auto; max-height: 40vh; padding: 14px; }
+  #flag { width: 64px; }
+  nav button { padding: 9px 8px; font-size: 12px; }
+  #coords { display: none; }
+}

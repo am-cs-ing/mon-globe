@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World Explorer 3D</title>
+  <meta name="description" content="Explorez la Terre en 3D, ses pays et ses villes.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Widgets/widgets.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="globe" aria-label="Globe terrestre interactif"></main>
+
+  <header>
+    <h1>World Explorer</h1>
+    <form id="search">
+      <input id="query" type="search" list="countries" placeholder="Pays ou ville" aria-label="Pays ou ville" autocomplete="off">
+      <datalist id="countries"></datalist>
+      <button>Rechercher</button>
+    </form>
+    <p id="status" role="status">Chargement des pays…</p>
+  </header>
+
+  <aside id="panel" aria-label="Fiche du pays" hidden>
+    <button id="close" type="button" aria-label="Fermer la fiche">×</button>
+    <img id="flag" alt="">
+    <h2 id="name"></h2>
+    <dl>
+      <dt>Capitale</dt><dd id="capital"></dd>
+      <dt>Population</dt><dd id="population"></dd>
+      <dt>Superficie</dt><dd id="area"></dd>
+      <dt>Continent</dt><dd id="region"></dd>
+    </dl>
+
+    <section id="explore">
+      <label for="cities">Choisir une ville</label>
+      <select id="cities"></select>
+      <form id="cityForm">
+        <input id="cityQuery" placeholder="Autre ville de ce pays" aria-label="Autre ville de ce pays">
+        <button>Voir</button>
+      </form>
+      <p id="cityStatus" role="status"></p>
+      <article id="city" hidden>
+        <img id="cityPhoto" alt="">
+        <h3 id="cityName"></h3>
+        <div id="tabs"></div>
+        <div id="content"></div>
+        <p id="sources"></p>
+      </article>
+    </section>
+  </aside>
+
+  <nav aria-label="Commandes du globe">
+    <button id="rotate" type="button">Rotation</button>
+    <button id="daynight" type="button" aria-pressed="true">Jour et nuit</button>
+    <button id="reset" type="button">Vue initiale</button>
+  </nav>
+  <output id="coords"></output>
+
+  <script>window.CESIUM_BASE_URL = "https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/";</script>
+  <script src="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Cesium.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
